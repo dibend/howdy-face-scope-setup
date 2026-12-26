@@ -35,12 +35,13 @@ menu, or run `~/.local/bin/howdy-scope`.
 ## Screens covered
 
 - GDM login for all installed desktop sessions and GNOME's lock screen
+- `sudo` in a terminal
 - Plasma lock screen (`kde` PAM service)
 - MATE lock screen (`mate-screensaver` PAM service)
 - LXDE and Openbox XScreenSaver lock screens
 
 The script also starts XScreenSaver when entering a standalone Openbox session.
-It leaves `sudo`, `polkit`, shared `system-auth`, and `password-auth` alone.
+It leaves `polkit`, shared `system-auth`, and `password-auth` alone.
 The existing password rules remain available after Howdy times out or fails.
 
 The scope reticle is an enrollment preview. Desktop login and lock screens

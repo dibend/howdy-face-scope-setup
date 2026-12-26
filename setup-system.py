@@ -13,6 +13,7 @@ import tempfile
 
 
 PAM_FILES = {
+    "sudo": Path("/etc/pam.d/sudo"),
     "gdm-password": Path("/usr/lib/pam.d/gdm-password"),
     "kde": Path("/etc/pam.d/kde"),
     "mate-screensaver": Path("/usr/lib/pam.d/mate-screensaver"),
