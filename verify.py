@@ -3,6 +3,7 @@
 
 import configparser
 from pathlib import Path
+import pwd
 import subprocess
 import sys
 
@@ -26,8 +27,13 @@ def main(username):
     model = Path(f"/etc/howdy/models/{username}.dat")
     if not model.is_file() or model.stat().st_size == 0:
         errors.append(f"Face model for {username} is missing")
-    elif not (model.stat().st_mode & 0o004):
-        errors.append("Face model is not readable by the Plasma lock screen")
+    else:
+        model_info = model.stat()
+        if (model_info.st_gid != pwd.getpwnam(username).pw_gid
+                or not (model_info.st_mode & 0o040)):
+            errors.append("Face model is not readable by the user's Plasma lock screen")
+        if model_info.st_mode & 0o007:
+            errors.append("Face model is readable by other local users")
 
     services = ("sudo", "gdm-password", "kde", "mate-screensaver", "xscreensaver")
     for service in services:

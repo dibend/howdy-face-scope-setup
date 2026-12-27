@@ -49,7 +49,15 @@ continue to use their own interface while Howdy checks the camera.
 
 PAM originals are backed up under `/var/lib/howdy-scope/pam-backups` before
 their first change. The enrolled face model stays in `/etc/howdy/models/` and
-is not copied into this folder.
+is not copied into this folder. The installer sets it to mode `0640`, with
+read access for the enrolled user's group so Plasma can use it. Accounts
+outside that group cannot read it.
+
+For an existing installation, rerun `./setup.sh` with the camera connected to
+apply the model permission change. The verifier will flag an older model that
+is still world-readable. If verification reports a missing camera, check that
+the Logitech C270 is connected and run the check from the desktop host rather
+than a container without camera access.
 
 ## Files
 

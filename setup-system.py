@@ -99,11 +99,14 @@ def activate(username):
     model = Path(f"/etc/howdy/models/{username}.dat")
     if not model.is_file():
         raise SystemExit(f"No face model for {username}; enroll first")
-    os.chmod(model, 0o644)  # Plasma checks the model as the logged-in user.
     profile = subprocess.run(["authselect", "current"], capture_output=True,
                              text=True, check=True).stdout
     if "with-pam-u2f-2fa" in profile:
         raise SystemExit("Required security-key authentication is enabled; refusing to bypass it")
+    # Plasma checks the model as the logged-in user. Give that user's group
+    # read access without exposing the biometric model to every local user.
+    os.chown(model, 0, pwd.getpwnam(username).pw_gid)
+    os.chmod(model, 0o640)
     for name, source in PAM_FILES.items():
         enable_service(name, source)
     run("authselect", "check")
